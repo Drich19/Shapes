@@ -8,30 +8,27 @@ public class Shapes {
     }
 
     private void run() {
-        System.out.println("=== SHAPES CALCULATOR ===");
-
         boolean again;
         do {
-            // main menu
-            System.out.println("\n[MAIN MENU]");
+            // MAIN MENU
+            System.out.println("\n=== SHAPES CALCULATOR ===");
+            System.out.println("[MAIN MENU]");
             System.out.println(" 1) 2D Shapes");
             System.out.println(" 2) 3D Shapes");
             System.out.println(" 3) Exit");
-            System.out.print("Choose [1-3] and press Enter: ");
 
-            int group = readInt();
+            int group = readChoice("Choose [1-3] and press Enter: ", 1, 3);
 
             switch (group) {
                 case 1 -> handle2D();
                 case 2 -> handle3D();
                 case 3 -> {
-                    System.out.println("Thank you! Program will exit now.");
+                    System.out.println("Thank you! Program will exit.");
                     return;
                 }
-                default -> System.out.println("Invalid choice. Please pick 1, 2, or 3.");
             }
 
-            System.out.print("\nDo you want to make another transaction? (y/n): ");
+            System.out.print("\nDo you want to make another transaction (Y/N): ");
             String ans = sc.next().trim().toLowerCase();
             again = ans.equals("y") || ans.equals("yes");
 
@@ -40,6 +37,19 @@ public class Shapes {
         System.out.println("Goodbye!");
     }
 
+    private int readChoice(String prompt, int min, int max) {
+        int val;
+        while (true) {
+            System.out.print(prompt);
+            while (!sc.hasNextInt()) {
+                System.out.print("Please enter a whole number: ");
+                sc.next(); // discard invalid input
+            }
+            val = sc.nextInt();
+            if (val >= min && val <= max) return val;
+            System.out.printf("Invalid choice. Please enter a number between %d and %d.%n", min, max);
+        }
+    }
     // 2D SHAPES
     private void handle2D() {
         System.out.println("\n[2D SHAPES]");
@@ -47,14 +57,13 @@ public class Shapes {
         System.out.println(" 2) Triangle");
         System.out.println(" 3) Circle");
         System.out.print("Choose [1-3]: ");
-        int shapeChoice = readInt();
+        int shapeChoice = readChoice("Choose [1-3]: ", 1, 3);
 
         System.out.println("\nWhat do you want to compute?");
         System.out.println(" 1) Perimeter");
         System.out.println(" 2) Area");
         System.out.print("Choose [1-2]: ");
-        int computeChoice = readInt();
-
+        int computeChoice = readChoice("Choose [1-2]: ", 1, 2);
         Shape2D shape2D = null;
 
         switch (shapeChoice) {
@@ -109,13 +118,13 @@ public class Shapes {
         System.out.println(" 2) Sphere");
         System.out.println(" 3) Pyramid (rectangular base)");
         System.out.print("Choose [1-3]: ");
-        int shapeChoice = readInt();
+        int shapeChoice = readChoice("Choose [1-3]: ", 1, 3);
 
         System.out.println("\nWhat do you want to compute?");
         System.out.println(" 1) Volume");
         System.out.println(" 2) Surface Area");
         System.out.print("Choose [1-2]: ");
-        int computeChoice = readInt();
+        int computeChoice = readChoice("Choose [1-2]: ", 1, 2);
 
         Shape3D shape3D = null;
 
@@ -161,7 +170,7 @@ public class Shapes {
     private int readInt() {
         while (!sc.hasNextInt()) {
             System.out.print("Please enter a whole number: ");
-            sc.next(); // skip invalid
+            sc.next();
         }
         return sc.nextInt();
     }
@@ -169,7 +178,7 @@ public class Shapes {
     private double readDouble() {
         while (!sc.hasNextDouble()) {
             System.out.print("Please enter a valid number: ");
-            sc.next(); // skip invalid
+            sc.next();
         }
         return sc.nextDouble();
     }
