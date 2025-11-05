@@ -56,13 +56,11 @@ public class Shapes {
         System.out.println(" 1) Rectangle");
         System.out.println(" 2) Triangle");
         System.out.println(" 3) Circle");
-        System.out.print("Choose [1-3]: ");
         int shapeChoice = readChoice("Choose [1-3]: ", 1, 3);
 
         System.out.println("\nWhat do you want to compute?");
         System.out.println(" 1) Perimeter");
         System.out.println(" 2) Area");
-        System.out.print("Choose [1-2]: ");
         int computeChoice = readChoice("Choose [1-2]: ", 1, 2);
         Shape2D shape2D = null;
 
@@ -117,13 +115,11 @@ public class Shapes {
         System.out.println(" 1) Cube");
         System.out.println(" 2) Sphere");
         System.out.println(" 3) Pyramid (rectangular base)");
-        System.out.print("Choose [1-3]: ");
         int shapeChoice = readChoice("Choose [1-3]: ", 1, 3);
 
         System.out.println("\nWhat do you want to compute?");
         System.out.println(" 1) Volume");
         System.out.println(" 2) Surface Area");
-        System.out.print("Choose [1-2]: ");
         int computeChoice = readChoice("Choose [1-2]: ", 1, 2);
 
         Shape3D shape3D = null;
